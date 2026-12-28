@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Inkstone Translate · @@NAME@@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#18382f;font:15px/1.75 "Segoe UI","Microsoft YaHei UI",sans-serif}main{margin:auto;width:min(950px,92vw);padding:40px 0}
+header,footer,.meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}header{padding-bottom:18px;border-bottom:1px solid #cddcd4}header b{font-size:20px;letter-spacing:.5px}
+em{font-style:normal;color:#087a60}.pill{background:#e0eee8;color:#066650;border-radius:40px;padding:4px 15px;font-size:13px}
+article{display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:center;padding:36px 0 26px}h1{font-size:clamp(26px,4vw,39px);line-height:1.3;margin:10px 0 16px}p{margin:6px 0;color:#46645c}h2{font-size:17px;margin:0}button,a{font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+button{border:0;border-radius:9px;background:#00694f;color:white;padding:13px 23px;margin:15px 8px 4px 0}button:hover{background:#00513c}button:disabled{opacity:.6}a{color:#066650;text-decoration:underline}
+small,footer,details{color:#52695f;font-size:13px}ol{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:n;padding:0;list-style:none}li{counter-increment:n;background:white;padding:20px;border:1px solid #dae4df;border-radius:12px}li::before{content:"0"counter(n);display:block;color:#078069;font-weight:700;font-size:13px;margin-bottom:6px}li p{font-size:14px}details{margin:20px 0;overflow-wrap:anywhere}summary{cursor:pointer;color:#00694f;font-size:14px;font-weight:bold}footer{border-top:1px solid #cddcd4;padding:16px 0}svg{max-width:100%;height:auto}code{overflow-wrap:anywhere}#status{display:block}#status[data-error]{color:#a22}
+@media(max-width:740px){article,ol{grid-template-columns:1fr}svg{display:none}main{padding:20px 0}}
+article{grid-template-columns:minmax(0,1fr) 255px;padding:26px 0 20px}h1{font-size:clamp(23px,3.6vw,34px)}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 7px}button{margin:0;padding:11px 18px}.secondary{background:white;color:#065d4c;border:1px solid #aac7bd}.secondary:hover{background:#e3f0ea}
+#result{background:white;border:1px solid #c7dcd1;border-left:4px solid #08765d;border-radius:10px;padding:18px 22px;scroll-margin:15px}
+#result[data-kind="fail"]{border-left-color:#ad4227}#result[data-kind="fail"] h2{color:#983c24}
+#manual{border-top:1px solid #d6e2dc;margin-top:14px;padding-top:14px}#manual h2{font-size:16px}
+#actual{font-size:12px;color:#506962}#surface{font-weight:600;color:#057258}#manual p{font-size:14px}
+@media(max-width:740px){article{grid-template-columns:1fr}.buttons button{width:100%}}
+</style>
+<main>
+<header><b><em>✳</em>　Inkstone Translate</b><span class="pill">@@NAME@@　/　Windows x64</span></header>
+<article><div><small id="surface">PDF 文献翻译 · 单文件便携版</small>
+<h1>启动砚台译稿</h1>
+<p>@@INTRO@@</p>
+<div class="buttons"><button id="save" disabled>保存通信桥　↓　@@SIZE@@</button>
+<button id="choose" class="secondary" disabled>校验已保存的文件</button></div>
+<input id="file" type="file" accept=".exe" hidden>
+<small id="status" role="status">正在读取页面…</small>
+</div>
+<svg viewBox="0 0 310 229" aria-hidden="true">
+<g fill="#fff" stroke="#bacfc4"><rect x="10" y="9" width="135" height="173" rx="5"/><rect x="165" y="46" width="135" height="173" rx="5"/></g>
+<g font-size="20" fill="#1a5447" font-weight="bold"><text x="27" y="42">Article</text><text x="182" y="79">文献</text></g>
+<g stroke="#acc5b8" stroke-width="4"><path d="M27 60h100M27 72h100M27 84h67M27 145h100M27 156h70M182 97h100M182 109h100M182 121h67M182 182h100M182 193h70"/></g>
+<path d="M27 131l20-22 18 11 28-22 32 33zM182 168l20-22 18 11 28-22 32 33z" fill="#77b39d"/>
+<circle cx="155" cy="113" r="22" fill="#00694f"/><path d="M146 113h18m-7-7 7 7-7 7" stroke="white" stroke-width="2" fill="none"/>
+</svg></article>
+<section id="result" hidden aria-live="polite">
+<h2 id="verdict"></h2><p id="message"></p><code id="actual"></code>
+<div id="manual" hidden>
+<h2>Windows 提示“无法打开这些文件”时</h2>
+<p>仅当你信任这份 HTML 的来源、已核对文件且设备允许时，才可对这一个文件手动确认。</p>
+<p>在下载列表点文件夹图标，右键刚核对的 <b id="checkedName"></b>，选择 <b>属性 → 常规</b>。若底部“安全”旁有 <b>解除锁定</b> 或 <b>解除封锁</b>，勾选后点 <b>应用 → 确定</b>，再双击同一个文件。</p>
+<p>没有此选项、仍被策略阻止或安全软件报毒时请停止，交由管理员核验。无需更改系统安全级别。文件未签名，校验只说明内容是否相符。</p>
+</div></section>
+<ol>
+<li><h2>保存通信桥</h2><p>程序已随本页带来。点击保存可提取 @@FILE@@。已保存过就选择“校验已保存的文件”，不用再次下载。</p></li>
+<li><h2>核对后手动运行</h2><p>选中刚保存的 EXE，本页会核对文件并显示首次启动说明。双击程序后，浏览器打开本机工作台。在工作台中填写密钥。</p></li>
+<li><h2>导出后关闭服务</h2><p>@@CLEAN@@ 退出后可删除通信桥。保留这张网页，下次仍可提取。</p></li>
+</ol>
+<p><strong>隐私与费用</strong>　@@PRIVACY@@</p>
+<details><summary>使用条件、存储和文件校验</summary><p>@@NOTES@@</p><p>通信桥为本地生成的未签名程序。请仅使用可信文件。若设备策略阻止运行，请交由设备管理员核验。校验值可用于发现文件损坏，无法证明来源可信。</p><code>SHA-256　@@HASH@@</code></details>
+<details><summary>许可与致谢</summary><p>© 2026 fengmingdian-2 与贡献者。仅限非商业使用，适用随附的自定义 MIT-NC 条款。项目源自 AT02 原型，感谢 Aster 与 OnePagent 的工作流启发。完整来源见 github.com/fengmingdian-2/inkstone-translate。</p><pre style="white-space:pre-wrap">@@LICENSE@@</pre></details><footer><span>Inkstone　/　@@NAME@@</span><span>校验在本机完成 · 不上传文件</span></footer>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const save=by('save'),statusEl=by('status'),choose=by('choose'),file=by('file');
+const offline=location.protocol==='file:';
+const supported=offline||location.protocol==='https:'||location.hostname==='127.0.0.1';
+const expected='@@HASH@@';
+let link;
+async function hash(data){
+ const bin=await crypto.subtle.digest('SHA-256',data);
+ return Array.from(new Uint8Array(bin),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function busy(b){save.disabled=b;choose.disabled=b}
+function hideResult(){
+ by('result').hidden=true;by('manual').hidden=true;by('checkedName').textContent='';
+ by('actual').textContent='';statusEl.removeAttribute('data-error');
+}
+function verdict(kind,title,msg,digest=''){
+ const view=by('result');
+ view.dataset.kind=kind;by('verdict').textContent=title;by('message').textContent=msg;
+ by('actual').textContent=digest?'SHA-256　'+digest:'';
+ view.hidden=false;
+ view.scrollIntoView({block:'nearest'});
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ by('surface').textContent=offline?'本地单页　/　无需联网提取':'网页单页　/　通信桥已内嵌';
+ if(!supported||!window.crypto?.subtle){
+   statusEl.textContent='请用 Edge 或 Chrome 从本机文件或可信 HTTPS 地址打开此页面。';return;
+ }
+ busy(false);
+ statusEl.textContent=offline?'已保存但打不开？点击“校验已保存的文件”，按结果查看说明。':'当前页面已包含通信桥。校验时不会上传你的文件。';
+});
+choose.onclick=()=>{file.value='';file.click()};
+file.onchange=async()=>{
+ const selected=file.files[0];if(!selected)return;
+ hideResult();busy(true);statusEl.textContent='正在本机核对文件…';
+ try{
+   if(!/\.exe$/i.test(selected.name)||selected.size!==@@BYTES@@){
+     verdict('fail','文件类型或大小不匹配','请勿运行。请选择本版本下载完成的 EXE，勿选择网页、PDF 或下载中的临时文件。');return;
+   }
+   const digest=await hash(await selected.arrayBuffer());
+   if(digest!==expected){verdict('fail','文件不匹配','请勿运行。请选择本页保存的 Inkstone-Bridge.exe。',digest);return;}
+   by('manual').hidden=false;by('checkedName').textContent=selected.name;
+   verdict('ok','与本页通信桥一致','核实来源可信后，请双击 Inkstone-Bridge.exe。',digest);
+ }catch(e){verdict('fail','读取失败','请核对文件是否还在原位置，确认下载结束后再选择。')}
+ finally{file.value='';busy(false);statusEl.textContent='已完成本地检查。网页没有修改你选择的文件。'}
+};
+async function readBridge(){
+ const text=document.getElementById('payload').textContent.trim();
+ const bytes=new Uint8Array(@@BYTES@@);
+ const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;.= >?@^_`{|}~'.replace(' ','');
+ const table=new Int16Array(128).fill(-1);
+ for(let i=0;i<alphabet.length;i++)table[alphabet.charCodeAt(i)]=i;
+ if(text.length!==bytes.length/4*5)throw Error('size');
+ let n=0;
+ for(let p=0;p<text.length;p+=5){
+   let value=0;
+   for(let j=0;j<5;j++){
+     const digit=table[text.charCodeAt(p+j)];
+     if(!(digit>=0))throw Error('encoding');
+     value=value*85+digit;
+   }
+   bytes[n++]=value>>>24;bytes[n++]=value>>>16;bytes[n++]=value>>>8;bytes[n++]=value;
+   if(n%4194304===0){statusEl.textContent='正在提取　'+Math.floor(n*100/bytes.length)+'%';await new Promise(r=>setTimeout(r,0))}
+ }
+ if(n!==bytes.length)throw Error('length');
+ if(await hash(bytes)!==expected)throw Error('hash');
+ return bytes;
+}
+save.onclick=async()=>{
+ busy(true);hideResult();
+ try{
+  if(!link)link=URL.createObjectURL(new Blob([await readBridge()],{type:'application/octet-stream'}));
+  const a=document.createElement('a');
+  a.href=link;a.download='@@FILE@@';document.body.append(a);a.click();a.remove();
+  statusEl.textContent='已请求保存 '+a.download+'。请在下载完成后点“校验已保存的文件”。';
+ }catch(e){statusEl.dataset.error='';statusEl.textContent='无法完成内嵌文件校验。请确认页面完整，暂勿运行。'}
+ finally{busy(false)}
+};
+</script>
+<script id="payload" type="application/octet-stream">@@DATA@@</script></html>

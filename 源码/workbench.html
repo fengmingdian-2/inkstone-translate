@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkstone Translate · 砚台译稿</title>
+<style>
+:root{font:14px/1.6 'Segoe UI','Microsoft YaHei UI',sans-serif;color:#18352f;background:#edf2ef;--ink:#143c34;--green:#00684e;--line:#d6e2db}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}header{background:#113c33;color:#fff}.bar,main{width:min(1500px,96vw);margin:auto}.row,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bar{justify-content:space-between;padding:13px 0}.bar strong{font-size:20px;letter-spacing:.2px}.badge{font-size:12px;font-weight:500;background:#28594d;padding:4px 11px;border-radius:15px;color:#e1fff6}
+main{padding:16px 0 32px}h2{font-size:16px}h1{font-size:17px;overflow-wrap:anywhere}.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.grid{display:grid;grid-template-columns:295px minmax(0,1fr);gap:14px;align-items:start}.row.between{justify-content:space-between}button,input,select,textarea{font:inherit;color:inherit;border-radius:6px;border:1px solid #b5cbbf;padding:7px 9px;background:white;min-width:0}button,.pick{font-weight:600;cursor:pointer;color:var(--green);padding:7px 12px}button:hover:not(:disabled){background:#e8f5ec}.primary,.pick{background:var(--green);color:white;border-radius:6px;border-color:var(--green)}button.primary:hover:not(:disabled){background:#004b38}button:disabled{opacity:.46;cursor:default}header button{background:#ffffff0a;color:white;border-color:#6b948a;font-size:13px}header button:hover:not(:disabled){background:#2e6456}input:not([type=checkbox]),textarea,select{width:100%}textarea{resize:vertical}label{display:block;margin:8px 0 3px;font-size:13px;font-weight:600}aside section+section,details{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:bold}.hint,small{font-size:12px;color:#536961;overflow-wrap:anywhere}.hint{margin-top:6px}.num{font:600 12px Consolas,monospace;color:#08785d;margin-right:7px}#status{overflow-wrap:anywhere;flex:1;min-width:210px}#status[data-error=true]{color:#a3331d}.top{margin-bottom:13px;padding:12px 16px}progress{width:100%;height:6px;accent-color:#008461;display:block;margin-top:9px}#stage{background:#edf2ef;min-height:260px;margin-top:12px;padding:12px;border:1px solid #d8e2df;border-radius:8px}#blank{padding:54px 4%;text-align:center;max-width:610px;margin:auto}#blank p{margin-top:10px;color:#506b62}#paper{position:relative;width:min(100%,920px);margin:auto;container-type:inline-size;box-shadow:0 2px 10px #092d2116;background:white}#paper img{display:block;width:100%;height:auto}.box{position:absolute;border:0;outline:1px solid #28846642;color:#18352f;background:transparent;cursor:pointer;line-height:1.13;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden}.box:hover,.box.sel{outline:2px solid #0d9177;z-index:2}.box.warn{outline:2px solid #d08033}.edit{padding:12px 0 2px}#nav{width:112px}#block{width:160px}.field{flex:1;min-width:115px}.edit .row{align-items:start}.fill{flex:1}.compact{font-size:13px;margin:8px 0}.spaced{margin-top:10px}#dest{color:#09664d}#stats{font-size:13px;color:#406158}#source{color:#42554f;background:#f6f8f6}.help{padding:10px 14px;color:#465e55;font-size:13px}.click{margin:12px 0 4px}input[type=file]{font-size:12px}input[type=checkbox]{accent-color:#007155;vertical-align:middle}#switch{display:flex;gap:6px}#switch button{font-size:13px}#switch .on{background:#e7f4ed;border-color:#08785d}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid #be812e;outline-offset:2px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.bar strong{font-size:17px}.panel{padding:12px}#stage{padding:4px}.edit .row{display:block}}[hidden]{display:none!important}
+.draw{cursor:crosshair;touch-action:none;user-select:none}.draw #overlays{pointer-events:none;opacity:.25}.draw img{pointer-events:none}
+#rubber{position:absolute;outline:2px dashed #c65a12;background:#ffba6820;pointer-events:none;z-index:8}
+.box.extra{outline:1px dashed #3875ad}.box.changed{outline:2px solid #14876a}.box.sel{outline:2px solid #00684e}.box.warn{outline:2px solid #b56914}
+#edit .row{gap:6px}#dialog [role="log"]{background:#f1f7f3;border:1px solid #dfeae2;padding:0 9px 9px;border-radius:7px}
+#dialog [role="log"] .hint{color:#075944;font-size:14px}#dialog [role="log"] .compact{color:#324b45}
+#dialog [role="status"]{color:#8a4d13}.draw #overlays{visibility:hidden}
+#quality{min-height:1.5em}.box{line-height:1.06}.hint b{color:#86520a}
+.tools button{font-size:13px;padding:6px 9px}.tools button.on{background:#c45616;color:white}
+@media(min-width:861px){.grid{grid-template-columns:315px minmax(0,1fr)}aside.panel{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}.edit{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--line)}}
+#ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.draw #overlays{visibility:visible;opacity:.45}.draw.ocr #overlays,.draw.ocr #ink{visibility:hidden}
+.box.recognize{outline:1px dashed #4879ae;pointer-events:auto;color:transparent}
+#overlays .box.sel{outline:2px solid #00684e;z-index:3}
+#penColor{width:44px;height:33px;padding:3px}#penWidth{width:58px}#fillPick,#block{max-width:158px;width:auto}
+.tools button{padding:5px 9px}.edit textarea{min-height:48px}#switch{flex-wrap:wrap}.edit label{margin:3px 0}
+#edit .toolbar{margin:7px 0 1px}
+.box.recognize{outline:1px solid #1679ac90;background:#428dc50c}.box.recognize.sel{outline:2px solid #00684e}
+.jobline{margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+#runState{flex:1}#pending{padding:12px;background:#fff6df;border-radius:8px;margin:8px 0}
+#pending pre{max-height:150px;white-space:pre-wrap;overflow:auto;font:inherit}
+#recentList button{width:100%;text-align:left;margin-top:6px;overflow-wrap:anywhere}
+#activity{border:1px solid var(--line);border-radius:9px;background:#fff;margin:0 0 11px;padding:9px 14px}
+.meter{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;font-size:13px;color:#456158;font-variant-numeric:tabular-nums}
+.meter b{color:#153c32;font-size:14px}.meter span{white-space:nowrap}.meter #hitRate{color:#007356;font-size:16px}
+.meter button{font-size:13px;padding:4px 10px}#monitorToggle{margin-left:auto}
+#liveAction{font-weight:600;overflow-wrap:anywhere;color:#00684e;flex:1}#liveAction[data-alert=true]{color:#a63119}
+.pulse{flex:none;width:8px;height:8px;border-radius:50%;background:#90a49c}.pulse[data-active=true]{background:#098456;box-shadow:0 0 0 3px #d5f3e4}
+.watch{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:13px}
+.watch h3{font-size:14px;margin:10px 0 4px}.scroll{max-height:224px;overflow:auto}
+.watch table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}
+.watch th,.watch td{padding:5px 9px;text-align:left;border-bottom:1px solid #e7eeea}.watch th{position:sticky;top:0;background:#edf5ef;color:#235945}
+.watch td:last-child{min-width:70px}.watch .hint{margin:4px 0}.watch button{padding:4px 10px}
+#activity .row{margin-top:4px}.watch tr.bad{color:#ac3721}.watch .row{justify-content:space-between}
+#eventRows{max-height:138px;padding-left:0;list-style:none;margin:0}#eventRows li{padding:3px 0}
+#eventRows time{font:12px Consolas,monospace;color:#56726a;margin-right:10px}
+
+#reviewCard{background:#f6fcf9;border-color:#95bcb0;padding:12px 16px;margin-bottom:12px}
+#reviewCard h2{font-size:15px;color:#00684e}#reviewCard button{font-size:13px}
+#reviewCard summary{font-size:13px}#pageReply{white-space:pre-wrap;overflow-wrap:anywhere;max-height:145px;overflow:auto;margin-top:5px}
+#handoff{font-size:13px;color:#31564c;margin-top:5px}
+#reviewCard[data-ended=true]{background:#f7f8f7;border-color:var(--line)}
+#status[data-error=true]{font-weight:600}
+#recent{padding:0;border:0;margin:9px 0 4px}#recent summary{color:var(--green)}
+#recentList{max-height:200px;overflow:auto}#recentList button{padding:6px 9px;display:flex;align-items:center;gap:8px}
+#recentList b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;font-weight:500}
+#recentList small{white-space:nowrap;font-variant-numeric:tabular-nums}
+#continueBox{margin:10px 0}#continue{width:100%;margin-top:4px}
+#quickCache label,#quickSaved{font-size:12px;color:#46665c;font-weight:500;margin:5px 0}
+#quickSaved{margin-left:auto}#more button{font-size:13px}#dialog textarea{margin-top:4px}
+#dialog label{display:none}#dialog p{overflow-wrap:anywhere}
+#settings,#vocab,#more{margin:0;border:0;padding:6px 0}
+#sidebar details+label{margin:0 0 6px;color:#46665c;font-weight:400}
+#reviewCard details{margin-top:6px;padding-top:6px}
+#paper{width:min(94%,840px)}
+#title{flex:1;min-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#activity{padding:15px}#activity .meter{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0;border-top:1px solid var(--line);margin-top:12px}
+#activity .meter span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#activity .meter b{font:600 15px/1.6 Consolas,monospace}#activity #hitRate{font-size:18px}
+#activity small{display:block}#liveAction{margin:10px 0 0;padding:10px;border-radius:6px;background:#eaf5ef;line-height:1.65}
+#monitorToggle{width:100%;margin:12px 0 0}#reviewCard{margin:14px 0 0;border-radius:8px;padding:10px;border:1px solid #b8d8c9}
+#reviewCard button{width:100%;margin-top:4px}#reviewCard h2{font-size:16px}#reviewCard .row{gap:3px}
+#activity h3{font-size:14px;margin:16px 0 6px}#quickEvents{padding:0;margin:0;list-style:none}
+#quickEvents li{padding:8px 0;border-top:1px solid #e0ebe6;color:#3e5d54;font-size:13px}
+#quickEvents time{display:block;font:12px/1.7 Consolas,monospace;color:#647d73}
+#monitorPanel{margin:0 0 12px}#monitorPanel .row>div{display:flex;flex-wrap:wrap;gap:8px}
+#sidebar #settings{margin-top:12px;padding-top:6px;border-top:1px solid var(--line)}
+#sidebar #settings .row{align-items:flex-start}#sidebar #settings .field{min-width:104px}
+#dialog .row button{flex:1}#dialog textarea{min-height:80px}#dialog [role=log]{max-height:210px!important}
+#sidebar section+section{padding-top:10px;margin-top:12px}
+#sidebar details summary{color:#356359}#outputs{padding-bottom:6px}
+@media(min-width:1024px){
+ .bar,main{width:min(1630px,97vw)}
+ .grid{grid-template-columns:clamp(266px,22vw,315px) minmax(0,1fr) clamp(222px,18vw,275px);gap:12px}
+ .grid>aside{max-height:calc(100vh - 20px);overflow-y:auto;position:sticky;top:10px}
+ .grid>.panel{padding:13px}.edit{top:0}
+}
+@media(min-width:861px) and (max-width:1023px){.grid{grid-template-columns:260px minmax(0,1fr) 191px;gap:8px}.grid>.panel,#activity{padding:10px}}
+@media(max-width:860px){#activity{position:static;max-height:none;grid-row:2}#activity .meter{grid-template-columns:repeat(2,1fr);gap:4px 14px}}
+#sidebar #settings{margin-top:6px;padding-top:8px}
+#sidebar #settings[open]>summary{color:var(--green)}
+#sidebar #settings[open]>label{margin:4px 0 1px}
+#sidebar .field label{margin:4px 0 1px}
+#sidebar #at-chat-input{min-height:58px;line-height:1.4}
+#sidebar #settings input:not([type=checkbox]),#sidebar #settings select{padding:5px 8px}
+#sidebar #dialog{margin-top:6px;padding-top:8px}
+#sidebar #dialog [role=log]{max-height:155px!important}
+#sidebar .hint:empty{display:none}
+#sidebar #dest{overflow-wrap:anywhere}#sidebar #dialog .row{margin-top:4px}
+#sidebar #dialog button{width:auto}#sidebar #dialog small{white-space:nowrap}
+#reviewCard h2{line-height:1.5}
+#activity{scrollbar-width:thin}#sidebar{scrollbar-width:thin}
+</style>
+<header><div class="bar"><div class="row"><strong>✳　Inkstone Translate</strong><span class="badge">砚台译稿　/　0.1.0-beta.1</span></div><div class="row"><span title="Inkstone Translate · 自定义 MIT-NC · 仅非商业使用">本机处理 · 非商业许可</span><button id="shutdown">关闭服务</button></div></div></header>
+<main>
+<div class="panel top"><div class="row between"><span id="status" role="status">先选择 PDF。解析、编辑与导出可离线完成。</span><span id="stats"></span><button id="openCache">显示本地缓存文件</button><button hidden id="cancel">停止</button></div><progress max="1" value="0" id="progress"></progress></div>
+<div class="jobline"><strong id="runState"></strong><button id="cancelChat" hidden>停止对话</button></div>
+<div id="monitorPanel" class="watch panel" hidden>
+<div class="row"><strong>本次文档 · 运行明细</strong><div><button id="detach">独立窗口</button> <button id="exportTrace">导出诊断 JSON</button> <button id="closeMonitor">关闭明细</button></div></div>
+<div id="watchBody">
+<p class="hint">输入、输出和缓存均以供应商回执为准。— 表示未报告，0 表示明确为零。缓存占比只计算同时报告输入和读取量的请求，不能直接代表折扣。</p>
+<h3>模型请求 <small id="reqInfo"></small></h3><div class="scroll"><table><thead><tr><th>序号</th><th>开始</th><th>任务</th><th>协议</th><th>图</th><th>状态</th><th>耗时</th><th>输入</th><th>输出</th><th>读取</th><th>写入</th><th>占比</th></tr></thead><tbody id="reqRows"></tbody></table></div>
+<h3>本机通信桥 <small id="bridgeInfo">正在连接</small></h3>
+<p class="hint">本次启动以来最近 100 次转发，可能包含其他文档。传输完成只表示收到响应，应用结果请看上方。</p>
+<div class="scroll"><table><thead><tr><th>序号</th><th>开始</th><th>通道</th><th>阶段</th><th>HTTP</th><th>已发</th><th>已收</th><th>耗时</th></tr></thead><tbody id="bridgeRows"></tbody></table></div>
+<h3>最近操作</h3><ol id="eventRows" class="scroll"></ol>
+<p class="hint">记录只保存在本次运行的内存中。可导出计数与状态，不包含密钥、文件名、原文、译文、提示或页图。</p>
+</div></div>
+<div id="pending" hidden><div class="row"><strong>等待核对的回复</strong><select class="fill" id="choice"></select><button id="inspect">查看该页</button><button id="accept">应用这份回复</button><button id="reject">保留现稿</button></div><pre id="diff"></pre></div>
+<div class="grid"><aside class="panel" id="sidebar">
+<section>
+<div class="row between"><button id="pickLabel" class="primary fill">选择并解析 PDF</button><button id="resume" hidden>继续解析</button></div>
+<input id="file" type="file" accept=".pdf,application/pdf" hidden>
+<details id="recent"><summary id="historyToggle">断点续传</summary>
+<p class="hint">选历史记录，再提供对应原 PDF。不会自动调用模型。</p><div id="recentList"></div>
+<div class="row spaced"><button id="markDone">标记本页已完成</button><button id="startHere">从本页接续</button></div>
+<div class="row spaced"><button id="saveCache">保存到本机</button><button id="restoreCache">恢复本机稿</button></div>
+<p class="hint" id="cacheNote" role="status">本机工作稿包含文字、词表、对话和进度。未保存的修改会在关页后丢失。</p>
+</details>
+<button id="loadExisting" class="spaced" hidden>恢复上次工作稿</button>
+<div class="row between" id="quickCache"><label title="仅在本机保存断点、文字、画布、术语和对话"><input type="checkbox" id="autoCache"> 自动保存进度</label><small id="quickSaved"></small></div>
+</section>
+<details id="settings" open><summary>模型连接</summary>
+<label for="base">API 地址</label><input type="url" id="base" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false">
+<label for="key">API Key</label><input type="password" id="key" autocomplete="off" placeholder="仅本次使用">
+<div class="row"><div class="field"><label for="model">视觉模型</label><input id="model" autocomplete="off" placeholder="模型名称" maxlength="180"></div>
+<div class="field"><label for="protocol">接口协议</label><select id="protocol"><option value="responses">Responses</option><option value="chat" title="Chat Completions">Chat</option></select></div></div>
+<label id="usageOption" hidden><input type="checkbox" id="askUsage" checked> 请求流式用量统计</label>
+<p class="hint" id="usageHelp" hidden>若服务不支持 stream_options，可取消勾选。不会自动重发。</p>
+<p class="hint" id="dest"></p>
+<label><input type="checkbox" id="vision" checked> 随当前页发送页图辅助核对</label>
+</details>
+<div id="continueBox" hidden><p class="hint" id="resumeInfo"></p><button id="continue" class="primary" disabled>继续翻译</button></div>
+<section id="dialog"></section>
+<section>
+<details id="vocab"><summary>术语表</summary>
+<textarea rows="3" aria-label="共享术语表" id="terms" placeholder="每行一条，如 surface temperature = 路表温度"></textarea>
+<div class="row"><button id="glossary">提取术语</button><button id="saveGloss">保存词表</button></div></details>
+<details id="more"><summary>更多操作</summary>
+<div class="row spaced"><button id="all" hidden>翻译全文</button><button id="again">翻译本页</button><button id="restart" hidden>重译全文</button></div>
+</details></section>
+<section id="outputs"><h2>导出与回填</h2>
+<div class="row spaced"><button id="export" class="primary fill">保存 HTML</button><button id="print">打印预览</button></div>
+<div class="row spaced"><button id="saveMD" class="fill">导出 .md</button><button id="loadMD" class="fill">回填 .md</button><input type="file" hidden id="md" accept=".md,text/markdown"></div>
+<p class="hint">打印时选择“另存为 PDF”。保留原图，不能用于脱敏。</p></section></aside>
+<div class="panel">
+<div class="row between"><h1 id="title">文档预览</h1><div class="row"><button id="prev" aria-label="上一页">←</button><select id="nav" aria-label="跳转页码"><option>第 1 页</option></select><button id="next" aria-label="下一页">→</button></div></div>
+<div id="edit" hidden class="edit">
+<div class="row between"><div id="switch"><button id="original">原页</button><button id="ocr" class="on">识别层</button><button id="overlay">填写层</button></div><button id="undo">撤销</button></div>
+<div class="row tools toolbar" id="inkTools"><button id="drawFill" class="primary">＋ 自由填写</button><button id="moveFill">重画填写框</button><button id="dropFill">删除填写框</button><button id="pen">画笔</button><input aria-label="画笔颜色" id="penColor" type="color" value="#bd3526"><input aria-label="粗细" id="penWidth" type="number" min="0.2" max="100" step="0.5" value="2"><button id="erase">撤回一笔</button><label><input type="checkbox" id="transparent"> 透明底</label></div>
+<div class="row tools toolbar" id="ocrTools" hidden><button id="drawNew">＋ 框选补识别</button><button id="redraw">重画识别框</button><button id="reread">重新识别</button><button id="resetBlock">还原识别框</button></div>
+<div class="row"><div class="field"><div class="row"><label for="source">识别原文</label><select id="block" aria-label="选择识别框"></select></div><textarea id="source" rows="2" placeholder="原文可修正"></textarea></div><div class="field"><div class="row"><label for="text">填写文字</label><select id="fillPick" aria-label="选择填写框"></select></div><textarea id="text" rows="2" placeholder="用“自由填写”在任意位置拖出文字框"></textarea></div></div>
+<p class="hint" id="quality"></p>
+</div>
+<div id="stage"><div id="blank"><h2>从一份 PDF 到一份全文译稿</h2><p>选中文档后，可以自由添加文字和笔画，或单独修订识别区域。你也可以把全文导为 Markdown，校订后一次回填，再用 Edge 打印全部页面。</p></div>
+<div id="paper" hidden><img id="image" draggable="false" alt="原始页图"><div id="overlays"></div><svg id="ink" viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg><div id="rubber" hidden></div></div></div>
+<p class="hint">填写可跨行、跨栏、相互叠放。识别框只供参考，不参与打印。字太小时可重画填写框。</p>
+</div>
+<aside class="panel" id="activity" aria-label="翻译员活动与模型用量">
+<div class="row between"><h2>翻译员动态</h2><i class="pulse" id="signal"></i></div>
+<p id="liveAction" role="status">等待打开文档</p>
+<div class="meter">
+<span>本次请求 <b id="reqCount">0</b></span><span>输入 <b id="sumIn">—</b></span><span>输出 <b id="sumOut">—</b></span>
+<span>缓存读取 <b id="sumRead">—</b></span><span>未命中 <b id="sumMiss">—</b></span>
+<span>缓存占比 <b id="hitRate">—</b></span></div>
+<small id="reported">Token</small><small id="lastRound"></small>
+<button id="monitorToggle" aria-controls="monitorPanel" aria-expanded="false">后台监控</button>
+<div id="reviewCard" hidden>
+<h2 id="reviewTitle">等你复核</h2><p id="handoff"></p>
+<div class="row"><button id="discuss" class="primary">继续提修改</button><button id="finishReview">确认交付并结束对话</button>
+<button id="reopenReview" hidden>重新打开对话</button></div>
+<details id="translatorNotes" hidden><summary>翻译员的本轮说明</summary><div id="pageReply"></div></details>
+</div>
+<h3>最近操作</h3><ol id="quickEvents"></ol>
+</aside></div></main>
+<script>/*MODULES*/</script></html>

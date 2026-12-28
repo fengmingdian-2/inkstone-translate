@@ -1,0 +1,20 @@
+# Keep runtime jobs and personal documents out of this source tree
+*.pdf
+*.jsonl
+*.exe
+*.tgz
+*.log
+*.tmp
+*.pem
+*.key
+.npmrc
+.env*
+node_modules/
+__pycache__/
+*.pyc
+样例/
+校订结果/
+全文工作稿/
+*.har
+*.bak
+.venv/
