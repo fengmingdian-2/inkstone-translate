@@ -3,7 +3,7 @@
   "version": "0.1.0-beta.1",
   "description": "砚台译稿 · Windows PDF translation workspace with separate OCR, writing and drawing layers, local checkpoints and a bring-your-own-key model connection.",
   "license": "SEE LICENSE IN LICENSE",
-  "author": "fengmingdian-2",
+  "author": "砚青",
   "homepage": "https://github.com/fengmingdian-2/inkstone-translate#readme",
   "repository": { "type": "git", "url": "git+https://github.com/fengmingdian-2/inkstone-translate.git" },
   "bugs": { "url": "https://github.com/fengmingdian-2/inkstone-translate/issues" },

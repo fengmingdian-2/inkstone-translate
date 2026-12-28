@@ -2,7 +2,7 @@
 
 在 Windows 上打开 PDF，查看 OCR 结果，在页面任意位置写字、画线，和翻译员一起修改译稿。可以先导出样稿，确认后再结束对话。
 
-[下载单文件 HTML](https://github.com/fengmingdian-2/inkstone-translate/releases/download/v0.1.0-beta.1/Inkstone-Translate.html) · [发行记录和校验值](https://github.com/fengmingdian-2/inkstone-translate/releases/tag/v0.1.0-beta.1) · [npm](https://www.npmjs.com/package/inkstone-translate) · [引用和致谢](https://github.com/fengmingdian-2/inkstone-translate/blob/v0.1.0-beta.1/ACKNOWLEDGMENTS.md)
+[下载单文件 HTML](https://github.com/fengmingdian-2/inkstone-translate/releases/download/v0.1.0-beta.1/Inkstone-Translate.html) · [发行记录和校验值](https://github.com/fengmingdian-2/inkstone-translate/releases/tag/v0.1.0-beta.1) · [npm](https://www.npmjs.com/package/inkstone-translate) · [引用和致谢](https://github.com/fengmingdian-2/inkstone-translate/blob/main/ACKNOWLEDGMENTS.md)
 
 Windows x64 · 公开测试版 0.1.0-beta.1 · 自带模型密钥 · 仅限非商业使用
 
@@ -58,4 +58,4 @@ python -B -X utf8 .\测试\verify.py
 
 本项目原创部分按 [自定义 MIT-NC 条款](https://github.com/fengmingdian-2/inkstone-translate/blob/v0.1.0-beta.1/LICENSE) 公开源码，允许非商业使用、修改和再分发。商业使用需另获书面授权。该许可与标准 MIT 不同，未获 OSI 批准。第三方材料保留各自许可。
 
-由 fengmingdian-2 发起和维护。感谢 Aster 的早期工作流设计，以及协作助手砚青（OpenAI Codex）参与 AT02 与砚台译稿的设计、实现和测试。
+由 **砚青** 开发，fengmingdian-2 发起和维护。感谢 Aster 的早期工作流设计。
